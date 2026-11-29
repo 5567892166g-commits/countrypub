@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Country Pub – Tabacaria online</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Rye&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#121110;--surface:#1c1a17;--ink:#f1ece2;--muted:#a39b8c;--brand:#2a2622;--brand-ink:#f1ece2;--accent:#d9982f;--hl:#d9982f;--line:#34302a;--soft:#25211d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.strip{background:var(--brand);color:var(--brand-ink);font-size:14px}
+.strip .wrap{display:flex;gap:24px;justify-content:center;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.util{border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.util .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.util a:hover{color:var(--ink)}
+header.main{background:var(--surface);border-bottom:3px dotted var(--hl)}
+header.main .wrap{display:flex;align-items:center;gap:20px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font-family:Rye,Georgia,serif;font-weight:400;font-size:26px;color:var(--hl)}.lg{width:56px;height:56px;border-radius:50%;background:#fff;object-fit:contain;padding:3px}
+.search{flex:1;min-width:220px;display:flex}
+.search input{flex:1;padding:12px 14px;border:1px solid var(--line);border-right:0;border-radius:8px 0 0 8px;background:var(--bg);color:var(--ink);font:inherit}
+.search button{padding:0 20px;border:0;border-radius:0 8px 8px 0;background:var(--brand);color:var(--brand-ink);font:600 15px inherit;cursor:pointer}
+.reseller{border:2px solid var(--hl);color:var(--hl);padding:10px 14px;border-radius:8px;font-weight:600;font-size:14px}
+.cart{background:var(--accent);color:#1a1612;padding:10px 16px;border-radius:8px;font-weight:600;border:0;cursor:pointer;font-family:inherit;font-size:15px}
+nav.cats{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.cats .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.cats a{padding:12px 14px;white-space:nowrap;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav.cats a:hover{border-color:var(--accent)}
+.hero{margin-top:24px;display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.banner{border-radius:14px;padding:40px;display:flex;flex-direction:column;justify-content:center;min-height:300px;background:var(--brand);color:var(--brand-ink)}
+.banner h1{font-family:Rye,Georgia,serif;font-weight:400;font-size:clamp(26px,3.8vw,44px);line-height:1.15;margin:0 0 12px;max-width:14ch}
+.banner p{margin:0 0 22px;max-width:44ch;opacity:.92}
+.btn{display:inline-block;align-self:flex-start;background:var(--accent);color:#1a1612;padding:12px 22px;border-radius:8px;font-weight:600}
+.side{display:grid;gap:16px}
+.side a{border-radius:14px;padding:22px;background:var(--soft);display:flex;flex-direction:column;justify-content:center;font-weight:600}
+.side small{font-weight:400;color:var(--muted)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+.trust div{padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.trust b{display:block}
+.trust span{color:var(--muted);font-size:14px}
+h2{font-family:Rye,Georgia,serif;font-weight:400;font-size:24px;margin:0}
+.sec{margin:40px 0}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.sechead a{color:var(--hl);font-weight:600}
+.pills{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.pills a{padding:22px 12px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-weight:600}
+.pills a:hover{border-color:var(--hl)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;position:relative}
+.ph{aspect-ratio:1/1;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:44px}
+.tag{position:absolute;top:22px;left:22px;background:var(--accent);color:#1a1612;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px}
+.card h3{font-size:16px;margin:8px 0 0;font-weight:600;line-height:1.3}
+.old{color:var(--muted);text-decoration:line-through;font-size:14px}
+.price{font-size:22px;font-weight:800;color:var(--hl)}
+.card small{color:var(--muted)}
+.card button{margin-top:auto;padding:10px;border:1px solid var(--hl);background:transparent;color:var(--hl);border-radius:8px;font:600 15px inherit;cursor:pointer}
+.card button:hover{background:var(--hl);color:#141414}
+.promo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.promo div{border-radius:14px;padding:32px;background:var(--soft)}
+.promo div:first-child{background:var(--brand);color:var(--brand-ink)}
+.promo h2{margin-bottom:8px}
+.promo p{margin:0 0 16px;max-width:46ch;opacity:.9}
+.promo .btn{background:var(--accent)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}
+details p{margin:10px 0 0;color:var(--muted);max-width:75ch}
+footer{background:#0c0b0a;color:#f1ece2;margin-top:48px;padding:40px 0 24px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+footer h4{margin:0 0 10px}
+footer a{display:block;opacity:.8;padding:2px 0}
+footer a:hover{opacity:1}
+footer .fine{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);font-size:13px;opacity:.75}
+@media (max-width:900px){.hero,.promo{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.pills{grid-template-columns:repeat(2,1fr)}.trust{grid-template-columns:1fr}footer .cols{grid-template-columns:1fr 1fr}.banner{padding:28px}}
+.banner{position:relative;overflow:hidden}.mark{position:absolute;right:32px;top:50%;transform:translateY(-50%);width:200px;height:200px;border-radius:50%;background:#fff;object-fit:contain;padding:12px}@media (max-width:900px){.mark{position:static;transform:none;margin-top:22px;width:170px;height:170px;align-self:flex-start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap"><span>Entrega no mesmo dia na sua cidade</span><span>5% off na primeira compra</span><span>Até 3x sem juros acima de R$ 300</span></div></div>
+<div class="util"><div class="wrap"><span>Seg a sex 8h–22h · Sáb 10h–18h</span><span><a href="#faq">Perguntas frequentes</a> · <a href="#sobre">Sobre nós</a> · <a href="#">Entrar</a></span></div></div>
+<header class="main"><div class="wrap">
+<a class="logo" href="#"><img class="lg" id="lg" alt="" src=""><span data-brand>Country Pub</span></a>
+<form class="search" onsubmit="return false"><input type="search" placeholder="Busque por sedas, piteiras, bongs…" aria-label="Buscar produtos"><button>Buscar</button></form>
+<a class="reseller" href="#revenda">Sou revendedor</a>
+<button class="cart">Carrinho (<span id="n">0</span>)</button>
+</div></header>
+<nav class="cats" aria-label="Categorias"><div class="wrap">
+<a href="#">Tabacos</a><a href="#">Sedas</a><a href="#">Piteiras</a><a href="#">Filtros</a><a href="#">Bongs</a><a href="#">Pipes</a><a href="#">Dichavadores</a><a href="#">Isqueiros</a><a href="#">Vaporizadores</a><a href="#">Narguiles</a><a href="#">Presentes</a><a href="#">Atacado</a>
+</div></nav>
+<main class="wrap">
+<section class="hero">
+<div class="banner"><h1>Tabacaria com jeito de faroeste</h1><p>Sedas, piteiras, tabacos e acessórios das melhores marcas, com envio discreto para todo o Brasil.</p><a class="btn" href="#ofertas">Ver ofertas da semana</a><img class="mark" alt="Logo com chapéu de cowboy e dois revólveres cruzados" src="logo.png"></div>
+<div class="side"><a href="#">Marcas<small>As mais procuradas, de A a Z</small></a><a href="#revenda">Preço de atacado<small>Condições para revenda</small></a></div>
+</section>
+<section class="trust">
+<div><b>Envio discreto</b><span>Embalagem sem identificação externa</span></div>
+<div><b>Retire na loja</b><span>Sem frete, em até 2 horas</span></div>
+<div><b>Pagamento seguro</b><span>Pix, cartão e boleto</span></div>
+</section>
+<section class="sec"><div class="sechead"><h2>Encontre o produto certo</h2></div>
+<div class="pills"><a href="#">Tabacos e fumos</a><a href="#">Sedas</a><a href="#">Bongs</a><a href="#">Pipes</a><a href="#">Dichavadores</a></div></section>
+<section class="sec" id="ofertas"><div class="sechead"><h2>Ofertas da semana</h2><a href="#">Ver todas</a></div><div class="grid" id="g1"></div></section>
+<section class="sec"><div class="sechead"><h2>Lançamentos</h2><a href="#">Ver todos</a></div><div class="grid" id="g2"></div></section>
+<section class="sec promo" id="revenda">
+<div><h2>Revenda e lucre mais</h2><p>Cadastre seu CNPJ e acesse preços de atacado, caixa fechada e condições exclusivas.</p><a class="btn" href="#">Quero revender</a></div>
+<div><h2>Clube fidelidade</h2><p>Parte do que você gasta volta para você em créditos nas próximas compras.</p><a class="btn" href="#">Entrar no clube</a></div>
+</section>
+<section class="sec"><div class="sechead"><h2>Mais vendidos</h2><a href="#">Ver todos</a></div><div class="grid" id="g3"></div></section>
+<section class="sec" id="faq"><div class="sechead"><h2>Dúvidas frequentes</h2></div>
+<details><summary>A loja é confiável para comprar online?</summary><p>Sim. Trabalhamos com notas fiscais, endereço físico e atendimento por WhatsApp antes e depois da compra.</p></details>
+<details><summary>Vocês enviam para todo o Brasil?</summary><p>Enviamos para todo o país em embalagem discreta, com código de rastreio. Algumas regiões têm frete grátis acima de um valor mínimo.</p></details>
+<details><summary>Quais produtos encontro aqui?</summary><p>Sedas, piteiras, filtros, tabacos, bongs, pipes, dichavadores, isqueiros, vaporizadores, narguiles e presentes.</p></details>
+<details><summary>Quem pode comprar?</summary><p>A venda é exclusiva para maiores de 18 anos. Podemos pedir documento na entrega.</p></details>
+</section>
+<section class="sec" id="sobre"><h2>Sobre nós</h2><p style="max-width:70ch;color:var(--muted)">Somos uma tabacaria com loja física e e-commerce, focada em variedade, preço justo e atendimento rápido. Venda proibida para menores de 18 anos.</p></section>
+</main>
+<footer><div class="wrap"><div class="cols">
+<div><h4 data-brand>Country Pub</h4><p style="opacity:.8;max-width:34ch">Head shop e tabacaria online, com loja física na sua cidade.</p></div>
+<div><h4>Institucional</h4><a href="#sobre">Quem somos</a><a href="#">Nossas lojas</a><a href="#">Trabalhe conosco</a><a href="#">Blog</a></div>
+<div><h4>Ajuda</h4><a href="#">Regras de frete</a><a href="#">Formas de pagamento</a><a href="#">Trocas e devoluções</a></div>
+<div><h4>Contato</h4><a href="#">(00) 0000-0000</a><a href="#">contato@seudominio.com.br</a><a href="#">Instagram</a></div>
+</div><div class="fine">© 2026 <span data-brand>Country Pub</span> · Endereço da loja · CNPJ 00.000.000/0001-00 · Produtos para maiores de 18 anos.</div></div></footer>
+<script>
+var BRAND="Country Pub";
+document.querySelectorAll("[data-brand]").forEach(function(e){e.textContent=BRAND});
+document.getElementById("lg").src=document.querySelector(".mark").src;document.title=BRAND+" – Tabacaria online";
+var P1=[["Seda king size c/50","R$ 6,90","R$ 4,90","−29%","📜"],["Pipe de acrílico","R$ 50,50","R$ 29,90","−40%","🪈"],["Isqueiro grande","R$ 7,20","R$ 5,50","−24%","🔥"],["Cinzeiro de skate","R$ 98,00","R$ 74,50","−24%","🛹"]];
+var P2=[["Mini cuia de silicone","","R$ 10,90","Novo","🥣"],["Kit sessão completo","","R$ 29,90","Novo","🎁"],["Maçarico de metal","","R$ 203,80","Novo","🔦"],["Caixa de piteiras slim","","R$ 18,90","Novo","📦"]];
+var P3=[["Tabaco virgínia 15g","R$ 13,50","R$ 9,40","−30%","🌿"],["Caixa de filtros 6 mm","R$ 58,90","R$ 27,90","−52%","⚪"],["Dichavador de metal","R$ 45,00","R$ 36,00","−20%","⚙️"],["Vaporizador portátil","R$ 4.370,00","R$ 3.113,60","−28%","💨"]];
+function draw(id,L){document.getElementById(id).innerHTML=L.map(function(p){return '<div class="card"><span class="tag">'+p[3]+'</span><div class="ph" aria-hidden="true">'+p[4]+'</div><h3>'+p[0]+'</h3>'+(p[1]?'<span class="old">'+p[1]+'</span>':'')+'<span class="price">'+p[2]+'</span><small>ou 1x sem juros</small><button>Comprar</button></div>'}).join("")}
+draw("g1",P1);draw("g2",P2);draw("g3",P3);
+var c=0;document.addEventListener("click",function(e){if(e.target.closest(".card button")){c++;document.getElementById("n").textContent=c}});
+</script>
+</body>
+</html>
