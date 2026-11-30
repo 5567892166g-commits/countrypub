@@ -97,14 +97,18 @@ th{color:var(--muted);font-weight:600}
 .in{color:#6fcf8a}.out,.low{color:#ef7b6e}.low{font-weight:600}
 #lm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none;place-items:center;padding:20px}
 #lm.on{display:grid}
+#entryModal{position:fixed;inset:0;z-index:62;background:rgba(0,0,0,.72);display:none;place-items:center;padding:20px}
+#entryModal.on{display:grid}
 #clm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none;place-items:center;padding:20px}
 #clm.on{display:grid}
 .lm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px;width:100%;max-width:360px;display:grid;gap:12px}
 .lm .err{color:#ef7b6e;font-size:14px;min-height:20px;margin:0}
+.entry-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#entryModal button{font:600 15px "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer;border-radius:8px;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#entryModal button.p{background:var(--hl);border-color:var(--hl);color:#1a1612}
 .client-toggle{border:0!important;background:transparent!important;color:var(--hl)!important;padding:4px!important}
 .admin-access{color:var(--muted);font-size:13px;margin-top:8px}
 .admin-access:hover{color:var(--hl);opacity:1}
-.management-link{background:#211a12}
 .client-session{color:var(--muted);margin:0 0 10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Identidade visual Country Pub: dark, opaca e com contraste âmbar */
@@ -159,6 +163,7 @@ footer{background:#050505}
 .checkout-card form{display:grid;gap:12px;margin-top:18px}
 .checkout-card input,.checkout-card select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
 .checkout-card label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.checkout-card label[hidden]{display:none}
 .checkout-card .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .empty-cart{text-align:center;color:var(--muted);padding:60px 10px}
 .toast{position:fixed;left:50%;bottom:28px;z-index:100;transform:translate(-50%,30px);opacity:0;background:#f1ece2;color:#171411;padding:12px 18px;border-radius:8px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:.25s;pointer-events:none}
@@ -183,7 +188,6 @@ footer{background:#050505}
 
 <a class="ico" href="https://wa.me/554991623770" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <a class="ico" href="https://www.instagram.com/oficialcountrypub/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="s" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-<a href="#" id="adminLink" class="enter management-link" title="Acessar gestão administrativa">Gestão</a>
 <a href="#" id="loginLink" class="enter">Entrar</a>
 <button class="cart">Carrinho (<span id="n">0</span>)</button>
 </div></header>
@@ -211,7 +215,8 @@ footer{background:#050505}
 
 
 
-</div><div class="fine">© 2026 <span data-brand>Country Pub</span> · Desenvolvido por DoMatech · Endereço da loja · CNPJ 00.000.000/0001-00 · Produtos para maiores de 18 anos.<a href="#" id="footerAdminLink" class="admin-access">Acesso administrativo</a></div></div></footer>
+</div><div class="fine">© 2026 <span data-brand>Country Pub</span> · Desenvolvido por DoMatech · Endereço da loja · CNPJ 00.000.000/0001-00 · Produtos para maiores de 18 anos.</div></div></footer>
+<div id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryTitle"><div class="lm"><h2 id="entryTitle">Entrar</h2><p class="login-help">Escolha como deseja acessar.</p><div class="entry-actions"><button type="button" class="p" id="entryCustomer">Cliente</button><button type="button" id="entryAdmin">Gestão</button></div><button type="button" id="entryClose">Cancelar</button></div></div>
 <div id="lm" role="dialog" aria-modal="true" aria-labelledby="lt"><form class="lm" id="lf"><h2 id="lt">Acesso administrativo</h2><input id="lu" type="email" placeholder="E-mail administrativo" autocomplete="username" aria-label="E-mail administrativo" required><input id="lp" type="password" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="Senha com 8 dígitos" autocomplete="current-password" aria-label="Senha com 8 dígitos" required><label class="remember-row"><input id="lr" type="checkbox"> Manter acesso neste navegador</label><p class="err" id="le" role="alert"></p><button class="p">Entrar no painel</button><button type="button" id="lc">Cancelar</button></form></div>
 <div id="clm" role="dialog" aria-modal="true" aria-labelledby="clt"><form class="lm" id="clf"><h2 id="clt">Acesse sua conta</h2><p class="login-help">Entre ou crie sua conta de demonstração neste navegador.</p><div id="clientSession" hidden><p class="client-session" id="clientSessionText"></p><button type="button" id="clientLogout">Sair da conta</button></div><div id="clientFields"><input id="clientName" name="name" placeholder="Seu nome" autocomplete="name" aria-label="Seu nome" hidden><input id="clientEmail" name="email" type="email" placeholder="E-mail" autocomplete="email" aria-label="E-mail" required><input id="clientPassword" name="password" type="password" minlength="8" placeholder="Senha (mínimo 8 caracteres)" autocomplete="current-password" aria-label="Senha" required></div><p class="err" id="clientError" role="alert"></p><button class="p" id="clientSubmit">Entrar</button><button type="button" class="client-toggle" id="clientToggle">Criar conta</button><button type="button" id="clientClose">Fechar</button></form></div>
 <div id="adm"><div class="ab"><h2>Gestão · Country Pub <span class="admin-badge">Administração</span></h2><div><button id="ax">Ver site</button> <button id="ao">Sair</button></div></div><div class="wrap"><div class="kp" id="kp"></div><div class="tabs" id="tb"></div><div id="tv"></div></div></div>
@@ -231,7 +236,9 @@ footer{background:#050505}
 <form id="checkoutForm">
 <label>Nome completo<input name="name" required autocomplete="name"></label>
 <label>WhatsApp / telefone<input name="phone" required inputmode="tel" autocomplete="tel"></label>
-<label>Forma de retirada ou entrega<select name="delivery" required><option value="Retirada na loja">Retirada na loja</option><option value="Entrega local">Entrega local</option></select></label>
+<label>Forma de retirada ou entrega<select name="delivery" id="deliveryMethod" required><option value="Retirada na loja">Retirada na loja</option><option value="Entrega local">Entrega local</option></select></label>
+<label id="deliveryAddressLabel" hidden>Endereço para entrega<input id="deliveryAddress" name="address" placeholder="Rua, número, bairro e cidade" autocomplete="street-address" disabled></label>
+<label id="deliveryReferenceLabel" hidden>Complemento / referência (opcional)<input name="reference" placeholder="Apartamento, casa, ponto de referência" disabled></label>
 <label>Observações<textarea name="notes" rows="3" style="resize:vertical;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit"></textarea></label>
 <label>Forma de pagamento<select name="payment" required><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></label>
 <button class="p" type="submit">Confirmar pedido de teste</button>
@@ -259,7 +266,7 @@ window.removeSiteProduct=function(id){siteProducts=siteProducts.filter(function(
 window.getSiteProducts=function(){return siteProducts.slice()};
 renderStoreProducts();
 try{cart=JSON.parse(localStorage.getItem("cp_cart"))||[]}catch(e){cart=[]}
-var allProducts=P1.concat(P2,P3);
+allProducts=siteProducts;
 function cartCount(){return cart.reduce(function(n,item){return n+item.q},0)}
 function cartSave(){localStorage.setItem("cp_cart",JSON.stringify(cart));document.getElementById("n").textContent=cartCount();renderCart()}
 function toast(message){var el=document.getElementById("toast");el.textContent=message;el.classList.add("on");clearTimeout(toast.timer);toast.timer=setTimeout(function(){el.classList.remove("on")},2200)}
@@ -273,15 +280,18 @@ document.getElementById("cartClose").addEventListener("click",closeCart);
 document.getElementById("cartBackdrop").addEventListener("click",closeCart);
 document.getElementById("checkoutOpen").addEventListener("click",function(){if(!cart.length){toast("Adicione um produto antes de finalizar");return}closeCart();document.getElementById("checkoutModal").classList.add("on");document.body.style.overflow="hidden"});
 function closeCheckout(){document.getElementById("checkoutModal").classList.remove("on");document.body.style.overflow=""}
+function syncDeliveryFields(){var delivery=document.getElementById("deliveryMethod").value=="Entrega local",address=document.getElementById("deliveryAddress"),addressLabel=document.getElementById("deliveryAddressLabel"),reference=document.querySelector('#checkoutForm [name="reference"]'),referenceLabel=document.getElementById("deliveryReferenceLabel");addressLabel.hidden=!delivery;address.required=delivery;address.disabled=!delivery;referenceLabel.hidden=!delivery;reference.disabled=!delivery;if(!delivery){address.value="";reference.value=""}}
+document.getElementById("deliveryMethod").addEventListener("change",syncDeliveryFields);
+syncDeliveryFields();
 document.getElementById("checkoutClose").addEventListener("click",closeCheckout);
 document.getElementById("checkoutBackdrop").addEventListener("click",closeCheckout);
 document.getElementById("checkoutForm").addEventListener("submit",function(e){
 e.preventDefault();
 var f=new FormData(e.target),total=cart.reduce(function(n,item){return n+item.price*item.q},0);
 var orders=JSON.parse(localStorage.getItem("cp_orders")||"[]");
-orders.unshift({id:"CP-"+Date.now().toString().slice(-7),date:new Date().toLocaleString("pt-BR"),customer:f.get("name"),phone:f.get("phone"),delivery:f.get("delivery"),payment:f.get("payment"),notes:f.get("notes"),items:cart.map(function(x){return {name:x.name,q:x.q,price:x.price}}),total:total,status:"Novo"});
+orders.unshift({id:"CP-"+Date.now().toString().slice(-7),date:new Date().toLocaleString("pt-BR"),customer:f.get("name"),phone:f.get("phone"),delivery:f.get("delivery"),address:f.get("address")||"",reference:f.get("reference")||"",payment:f.get("payment"),notes:f.get("notes"),items:cart.map(function(x){return {name:x.name,q:x.q,price:x.price}}),total:total,status:"Novo"});
 localStorage.setItem("cp_orders",JSON.stringify(orders));
-cart=[];cartSave();e.target.reset();closeCheckout();toast("Pedido de teste registrado com sucesso!");
+cart=[];cartSave();e.target.reset();syncDeliveryFields();closeCheckout();toast("Pedido de teste registrado com sucesso!");
 });
 var searchForm=document.querySelector(".search");
 searchForm.addEventListener("submit",function(e){e.preventDefault();var q=e.target.querySelector("input").value.trim().toLowerCase();document.querySelectorAll(".card").forEach(function(card){card.style.display=card.querySelector("h3").textContent.toLowerCase().includes(q)?"flex":"none"});document.getElementById("ofertas").scrollIntoView({behavior:"smooth"})});
@@ -313,7 +323,7 @@ if(tab=="d"){s='<form class="f" id="fd"><input name="c" placeholder="Cliente" re
 if(tab=="c"){s='<form class="f" id="fc"><select name="k" aria-label="Tipo"><option value="in">Entrada</option><option value="out">Saída</option></select><input name="s" placeholder="Descrição" required><input name="v" type="number" min="0.01" step="0.01" placeholder="Valor (R$)" required><button class="p">Lançar</button></form>'+tbl(["Data","Tipo","Descrição","Valor"],D.cash.map(function(x){return '<tr><td>'+x.d+'</td><td class="'+x.k+'">'+(x.k=="in"?"Entrada":"Saída")+'</td><td>'+esc(x.s)+'</td><td class="'+x.k+'">'+(x.k=="in"?"+":"-")+fmt(x.v)+'</td></tr>'}).join(""))}
 if(tab=="f"){var fm={};D.sales.forEach(function(x){fm[x.m]=(fm[x.m]||0)+x.t});
 s='<form class="f" id="fb"><input name="d" placeholder="Conta a pagar (ex.: aluguel)" required><input name="v" type="number" min="0.01" step="0.01" placeholder="Valor (R$)" required><input name="w" type="date" aria-label="Vencimento" required><button class="p">Adicionar conta</button></form>'+tbl(["Conta","Vencimento","Valor","Situação","Ação"],D.bills.map(function(b,i){return '<tr><td>'+esc(b.d)+'</td><td>'+b.w.split("-").reverse().join("/")+'</td><td>'+fmt(b.v)+'</td><td>'+(b.ok?'<span class="in">Paga</span>':'<span class="out">A pagar</span>')+'</td><td>'+(b.ok?'':'<button data-a="pay" data-i="'+i+'">Pagar</button>')+'</td></tr>'}).join(""))+tbl(["Vendas por pagamento","Total"],["Pix","Dinheiro","Cartão","Fiado"].map(function(m){return '<tr><td>'+m+'</td><td>'+fmt(fm[m]||0)+'</td></tr>'}).join(""))}
-if(tab=="o"){var orders=JSON.parse(localStorage.getItem("cp_orders")||"[]");var rows=orders.map(function(o,i){var items=o.items.map(function(x){return esc(x.q+"× "+x.name)}).join("<br>");return '<tr><td>'+esc(o.id)+'</td><td>'+esc(o.date)+'</td><td>'+esc(o.customer)+'</td><td>'+esc(o.phone)+'</td><td>'+items+'</td><td>'+fmt(o.total)+'</td><td>'+esc(o.delivery)+'</td><td>'+esc(o.payment)+'</td><td><span class="'+(o.status=="Novo"?"out":"in")+'">'+esc(o.status)+'</span></td><td><button data-a="ord" data-i="'+i+'">'+(o.status=="Novo"?"Concluir":"Reabrir")+'</button></td></tr>'}).join("");s='<div class="f"><button class="p" data-a="clrorders">Limpar pedidos de teste</button></div>'+tbl(["Pedido","Data","Cliente","Contato","Itens","Total","Entrega","Pagamento","Situação","Ação"],rows)}
+if(tab=="o"){var orders=JSON.parse(localStorage.getItem("cp_orders")||"[]");var rows=orders.map(function(o,i){var items=o.items.map(function(x){return esc(x.q+"× "+x.name)}).join("<br>");return '<tr><td>'+esc(o.id)+'</td><td>'+esc(o.date)+'</td><td>'+esc(o.customer)+'</td><td>'+esc(o.phone)+'</td><td>'+items+'</td><td>'+fmt(o.total)+'</td><td>'+esc(o.delivery)+'</td><td>'+esc(o.address||"-")+'</td><td>'+esc(o.reference||"-")+'</td><td>'+esc(o.payment)+'</td><td><span class="'+(o.status=="Novo"?"out":"in")+'">'+esc(o.status)+'</span></td><td><button data-a="ord" data-i="'+i+'">'+(o.status=="Novo"?"Concluir":"Reabrir")+'</button></td></tr>'}).join("");s='<div class="f"><button class="p" data-a="clrorders">Limpar pedidos de teste</button></div>'+tbl(["Pedido","Data","Cliente","Contato","Itens","Total","Entrega","Endereço","Referência","Pagamento","Situação","Ação"],rows)}
 $("tv").innerHTML=s}
 $("tv").addEventListener("submit",function(e){e.preventDefault();var f=e.target,id=f.id;
 if(id=="fv"){var it=D.stock[+f.p.value],q=+f.q.value,m=f.m.value,c=f.c.value.trim();if(!it)return;if(q>it.q){alert("Estoque insuficiente: restam "+it.q+".");return}if(m=="Fiado"&&!c){alert("Informe o cliente para venda fiado.");return}
@@ -340,6 +350,8 @@ function openA(){load();$("adm").classList.add("on");document.body.style.overflo
 function closeA(){$("adm").classList.remove("on");document.body.style.overflow=""}
 function openL(){$("le").textContent="";$("lf").reset();$("lm").classList.add("on");$("lu").focus()}
 function closeL(){$("lm").classList.remove("on")}
+function openEntry(){$("entryModal").classList.add("on")}
+function closeEntry(){$("entryModal").classList.remove("on")}
 function closeClient(){$("clm").classList.remove("on")}
 var clientRegister=false;
 function currentClient(){try{return JSON.parse(localStorage.getItem("cp_customer_session")||"null")}catch(e){localStorage.removeItem("cp_customer_session");return null}}
@@ -347,9 +359,10 @@ function updateClientModal(){var client=currentClient(),fields=$("clientFields")
 function openClient(){$("clientError").textContent="";$("clf").reset();clientRegister=false;$("clientName").hidden=true;$("clientName").required=false;$("clt").textContent="Acesse sua conta";$("clientSubmit").textContent="Entrar";$("clientToggle").textContent="Criar conta";updateClientModal();$("clm").classList.add("on");if(!currentClient())$("clientEmail").focus()}
 function randomSalt(){var bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return Array.from(bytes).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
 function hashPassword(password,salt){var saltBytes=new Uint8Array(salt.match(/.{2}/g).map(function(x){return parseInt(x,16)}));return crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveBits"]).then(function(key){return crypto.subtle.deriveBits({name:"PBKDF2",salt:saltBytes,iterations:120000,hash:"SHA-256"},key,256)}).then(function(bits){return Array.from(new Uint8Array(bits)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
-$("loginLink").addEventListener("click",function(e){e.preventDefault();openClient()});
-$("adminLink").addEventListener("click",function(e){e.preventDefault();openL()});
-$("footerAdminLink").addEventListener("click",function(e){e.preventDefault();openL()});
+$("loginLink").addEventListener("click",function(e){e.preventDefault();openEntry()});
+$("entryCustomer").addEventListener("click",function(){closeEntry();openClient()});
+$("entryAdmin").addEventListener("click",function(){closeEntry();openL()});
+$("entryClose").addEventListener("click",closeEntry);
 $("lc").addEventListener("click",closeL);
 $("clientClose").addEventListener("click",closeClient);
 $("clientToggle").addEventListener("click",function(){clientRegister=!clientRegister;$("clientError").textContent="";$("clientName").hidden=!clientRegister;$("clientName").required=clientRegister;$("clt").textContent=clientRegister?"Criar conta":"Acesse sua conta";$("clientSubmit").textContent=clientRegister?"Criar conta":"Entrar";$("clientToggle").textContent=clientRegister?"Já tenho uma conta":"Criar conta"});
@@ -367,7 +380,7 @@ localStorage.setItem("cp_customer_session",JSON.stringify({email:existing.email,
 });
 updateClientModal();
 $("ax").addEventListener("click",closeA);$("ao").addEventListener("click",function(){localStorage.removeItem("cp_admin_session");closeA()});
-document.addEventListener("keydown",function(e){if(e.key=="Escape"){closeL();closeClient()}});
+document.addEventListener("keydown",function(e){if(e.key=="Escape"){closeEntry();closeL();closeClient()}});
 $("lf").addEventListener("submit",function(e){e.preventDefault();var email=$("lu").value.trim(),password=$("lp").value;if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&/^\d{8}$/.test(password)){role="a";if($("lr").checked)localStorage.setItem("cp_admin_session",JSON.stringify({u:email,r:"a"}));else localStorage.removeItem("cp_admin_session");closeL();openA()}else $("le").textContent="Informe um e-mail válido e uma senha com exatamente 8 dígitos.";});
 if(localStorage.getItem("cp_admin_session")){try{var session=JSON.parse(localStorage.getItem("cp_admin_session"));if(session&&session.r=="a"&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(session.u))openA();else localStorage.removeItem("cp_admin_session")}catch(e){localStorage.removeItem("cp_admin_session")}}
 })();
